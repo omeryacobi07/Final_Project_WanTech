@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrooveGenie - אופטימיזציה אישית של תקליטים</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.jpeg" alt="GrooveGenie Logo" class="main-logo">
+                <p class="tagline">Optimize Your Sound. Minimize Your Wait.</p>
+            </div>
+        </header>
+
+        <section class="survey-section" id="survey-box">
+            <h2>סקר העדפות ואיסוף נתונים</h2>
+            <form id="grooveForm">
+                <div class="input-group">
+                    <label>תקציב מקסימלי (₪):</label>
+                    <input type="number" id="budget" value="600" required>
+                </div>
+
+                <div class="input-group">
+                    <label>ז'אנר מועדף:</label>
+                    <select id="genre">
+                        <option value="Rock">Rock</option>
+                        <option value="Jazz">Jazz</option>
+                        <option value="Electronic">Electronic</option>
+                        <option value="Pop">Pop</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>אמנים או להקות שאתה אוהב:</label>
+                    <input type="text" id="artists" placeholder="למשל: The Beatles, Daft Punk">
+                </div>
+
+                <button type="button" class="btn-primary" onclick="runOptimization()">מצא את הגרוב שלי!</button>
+            </form>
+        </section>
+
+        <section id="results" class="results-section" style="display:none;">
+            <hr>
+            <h2>התוצאות האופטימליות שלך (Pareto Front)</h2>
+            
+            <div class="optimization-meta">
+                <div class="meta-item">עמדת האזנה משובצת: <span id="assignedStation" class="highlight">Station 2</span></div>
+                <div class="meta-item">זמן המתנה צפוי: <span id="waitTime" class="highlight">0.3</span> דקות</div>
+            </div>
+
+            <div class="chart-container" style="position: relative; height:40vh; width:100%; margin-bottom: 30px;">
+                <canvas id="optimizationChart"></canvas>
+            </div>
+
+            <div id="paretoCards" class="cards-container">
+                </div>
+        </section>
+    </div>
+
+    <script>
+        function runOptimization() {
+            // הצגת אזור התוצאות
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('survey-box').style.opacity = '0.7';
+
+            // סימולציה של נתוני חזית פארטו מה-Java
+            const results = [
+                { option: 1, taste: 30, wait: 0.0, cost: 320 },
+                { option: 2, taste: 40, wait: 0.0, cost: 450 },
+                { option: 3, taste: 50, wait: 0.3, cost: 580 }
+            ];
+
+            const container = document.getElementById('paretoCards');
+            container.innerHTML = '';
+
+            results.forEach(res => {
+                const card = document.createElement('div');
+                card.className = 'result-card';
+                card.innerHTML = `
+                    <h3>אופציה ${res.option}</h3>
+                    <p>ציון התאמה: <strong>${res.taste}</strong></p>
+                    <p>עלות משוערת: <strong>${res.cost}₪</strong></p>
+                    <p>זמן המתנה: <strong>${res.wait} דק'</strong></p>
+                `;
+                container.appendChild(card);
+            });
+
+            // יצירת הגרף
+            const ctx = document.getElementById('optimizationChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'דירוג טעם מול עלות (Pareto)',
+                        data: results.map(r => ({x: r.cost, y: r.taste})),
+                        backgroundColor: '#32CD32'
+                    }]
+                },
+                options: {
+                    scales: {
+                        x: { title: { display: true, text: 'עלות (₪)', color: '#fff' } },
+                        y: { title: { display: true, text: 'ציון טעם', color: '#fff' } }
+                    },
+                    plugins: {
+                        legend: { labels: { color: '#fff' } }
+                    }
+                }
+            });
+            
+            // גלילה אוטומטית לתוצאות
+            window.scrollTo({ top: document.getElementById('results').offsetTop, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+:root {
+    --bg-color: #0d0d0d;      /* שחור עמוק */
+    --accent-color: #32CD32;  /* ירוק ליים */
+    --text-color: #ffffff;
+    --card-bg: #1a1a1a;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.logo-text {
+    font-size: 3rem;
+    color: var(--text-color);
+    text-align: center;
+}
+
+.logo-text span {
+    color: var(--accent-color);
+}
+
+.tagline {
+    text-align: center;
+    color: #888;
+    margin-top: -10px;
+}
+
+.survey-section {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #333;
+    margin-top: 40px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--accent-color);
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 8px;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: black;
+    border: none;
+    padding: 15px 30px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+.btn-primary:hover {
+    background-color: #28b528;
+}
+
+.highlight {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.optimization-meta {
+    display: flex;
+    justify-content: space-around;
+    background: #222;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
